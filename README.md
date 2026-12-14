@@ -51,23 +51,23 @@ Running `vexy-lines-utils` without a subcommand launches the GUI when GUI depend
 
 ## CLI Reference
 
-| Command | App needed | Purpose |
-|---|---:|---|
-| `info FILE` | No | Parse metadata, dimensions, object counts, and embedded image flags |
-| `file-tree FILE` | No | Print the group/layer/fill tree from the `.lines` XML |
-| `extract-source FILE` | No | Write the document source image to disk |
-| `extract-preview FILE` | No | Write the embedded preview PNG to disk |
-| `batch-convert` | No | Batch-extract previews or source images from `.lines` files |
-| `style-transfer` | Yes | Apply one style, or interpolate two compatible styles, across images |
-| `style-video` | Yes | Apply style parameters across video frames |
-| `export INPUT` | Yes, macOS | Batch-export `.lines` files to PDF or SVG through plist injection |
-| `gui` | Yes for processing | Launch the CustomTkinter desktop app |
-| `mcp-status` | Yes | Check MCP connectivity |
-| `tree` | Yes | Print the live document tree |
-| `new-document` | Yes | Create a new document via MCP |
-| `open FILE` | Yes | Open a document via MCP |
-| `add-fill LAYER_ID TYPE` | Yes | Add a fill through MCP |
-| `render` | Yes | Trigger a full render |
+| Command                  |         App needed | Purpose                                                              |
+| ------------------------ | -----------------: | -------------------------------------------------------------------- |
+| `info FILE`              |                 No | Parse metadata, dimensions, object counts, and embedded image flags  |
+| `file-tree FILE`         |                 No | Print the group/layer/fill tree from the `.lines` XML                |
+| `extract-source FILE`    |                 No | Write the document source image to disk                              |
+| `extract-preview FILE`   |                 No | Write the embedded preview PNG to disk                               |
+| `batch-convert`          |                 No | Batch-extract previews or source images from `.lines` files          |
+| `style-transfer`         |                Yes | Apply one style, or interpolate two compatible styles, across images |
+| `style-video`            |                Yes | Apply style parameters across video frames                           |
+| `export INPUT`           |         Yes, macOS | Batch-export `.lines` files to PDF or SVG through plist injection    |
+| `gui`                    | Yes for processing | Launch the CustomTkinter desktop app                                 |
+| `mcp-status`             |                Yes | Check MCP connectivity                                               |
+| `tree`                   |                Yes | Print the live document tree                                         |
+| `new-document`           |                Yes | Create a new document via MCP                                        |
+| `open FILE`              |                Yes | Open a document via MCP                                              |
+| `add-fill LAYER_ID TYPE` |                Yes | Add a fill through MCP                                               |
+| `render`                 |                Yes | Trigger a full render                                                |
 
 ### Parser Commands
 
@@ -145,17 +145,17 @@ print(stats.human_summary())
 
 ## Architecture
 
-| Module | Role |
-|---|---|
-| `parser.py` | `.lines` XML parser and embedded image extraction |
-| `style.py` | Style extraction, compatibility checks, interpolation, and MCP application |
-| `mcp/` | TCP JSON-RPC client for the Vexy Lines MCP server |
-| `exporter.py` | macOS plist-driven PDF/SVG batch export |
-| `core/` | Export config, stats, errors, and plist management |
-| `automation/` | AppleScript bridge and window polling |
-| `gui/` | CustomTkinter desktop workflow |
-| `video.py` | Video probing, frame extraction, rasterization, and assembly helpers |
-| `__main__.py` | Fire-based CLI |
+| Module        | Role                                                                       |
+| ------------- | -------------------------------------------------------------------------- |
+| `parser.py`   | `.lines` XML parser and embedded image extraction                          |
+| `style.py`    | Style extraction, compatibility checks, interpolation, and MCP application |
+| `mcp/`        | TCP JSON-RPC client for the Vexy Lines MCP server                          |
+| `exporter.py` | macOS plist-driven PDF/SVG batch export                                    |
+| `core/`       | Export config, stats, errors, and plist management                         |
+| `automation/` | AppleScript bridge and window polling                                      |
+| `gui/`        | CustomTkinter desktop workflow                                             |
+| `video.py`    | Video probing, frame extraction, rasterization, and assembly helpers       |
+| `__main__.py` | Fire-based CLI                                                             |
 
 ## Development
 

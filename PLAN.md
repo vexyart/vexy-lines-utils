@@ -18,9 +18,9 @@ this_file: PLAN.md
 ## Maintenance Priorities
 
 1. Keep public docs aligned with `src/vexy_lines_utils/__main__.py`, `pyproject.toml`, and the exported symbols in `src/vexy_lines_utils/__init__.py`.
-2. Keep parser/style behavior aligned with upstream `.lines` format changes, especially fill tags, source images, masks, mesh data, and image-filter chains.
-3. Keep generated build artifacts and runtime caches out of the repo.
-4. Prefer focused fixes and tests over broad rewrites.
+1. Keep parser/style behavior aligned with upstream `.lines` format changes, especially fill tags, source images, masks, mesh data, and image-filter chains.
+1. Keep generated build artifacts and runtime caches out of the repo.
+1. Prefer focused fixes and tests over broad rewrites.
 
 ## Verification Baseline
 

@@ -182,6 +182,7 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 ## [1.0.7] - 2025-11-07
 
 ### UX & Quality Improvements
+
 - **Progress indicators**: Real-time batch export progress with `[X/Y] Processing filename` format
 - **ETA calculation**: Estimates time remaining based on average export time
 - **Batch summary**: Final report with total time and success rate
@@ -189,6 +190,7 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 - **Better error messages**: `get_error_suggestion()` and `format_error_with_context()` helpers
 
 ### Added
+
 - Progress counter shows current file number out of total (e.g., "[3/10]")
 - Total file count logged at batch start: "Found X .lines file(s) to process"
 - ETA displayed after first file completes (shows minutes and seconds)
@@ -198,6 +200,7 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 - Exported `get_error_suggestion()` and `format_error_with_context()` from core package
 
 ### Technical
+
 - **Test count:** 42 tests passing (up from 40)
 - **New tests:**
   - `test_progress_indicators_in_export()` - Verifies progress tracking
@@ -208,17 +211,20 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 ## [1.0.6] - 2025-11-07
 
 ### New Features
+
 - **Auto-close final document**: After batch export completes and summary is printed, automatically close the last open .lines file in Vexy Lines
 - **Smart close detection**: Checks if any document is open before attempting to close, avoiding unnecessary operations
 - **Graceful error handling**: Final document close failures log warnings but don't fail the batch export
 
 ### Implementation Details
+
 - Added `close_final_document()` method to `BaseExporter` class
 - Integrated into CLI export workflow after summary printing/speaking
 - Handles unsaved changes dialogs with proper keyboard navigation (Tab Tab Enter to "Don't Save")
 - Respects dry-run mode (skips close operation)
 
 ### Technical
+
 - **Test count:** 41 tests passing
 - **Test duration:** ~4.87s
 - **Code quality:** 100% ruff compliance maintained
@@ -226,12 +232,14 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 ## [1.0.5] - 2025-11-07
 
 ### Code Quality & Linting Improvements
+
 - **Zero ruff warnings achieved**: Fixed all 11 remaining linting issues
 - **Magic number extraction**: Added module-level validation constants (`MIN_TIMEOUT_MULTIPLIER`, `MAX_TIMEOUT_MULTIPLIER`, `MIN_RETRIES`, `MAX_RETRIES`)
 - **Improved maintainability**: Configuration validation now uses named constants instead of magic values
 - **Line length compliance**: Refactored long error messages for better readability
 
 ### Fixed
+
 - PLC0415: Added proper noqa comments for intentional function-level imports in tests (5 locations)
 - S603: Added noqa for legitimate subprocess.run() security exceptions (2 locations)
 - S607: Added noqa for partial executable path in osascript calls
@@ -239,6 +247,7 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 - E501: Fixed line-too-long error by splitting error messages across multiple lines
 
 ### Technical
+
 - **Test count:** 40 tests passing (up from 39)
 - **Test duration:** 4.10s (within acceptable range)
 - **Code quality:** 100% ruff compliance with appropriate noqa annotations
@@ -247,11 +256,13 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 ## [1.0.3] - 2025-11-07
 
 ### Critical Bug Fixes
+
 - **Fixed AttributeError** in `EnhancedVexyLinesExporter` initialization caused by read-only property override
 - **Smart unsaved changes handling**: Automatically detects `*` in window title after export and handles "Unsaved Changes" dialog with proper Tab navigation to Discard button
 - **Zero ruff warnings**: Fixed all 38 linting issues including security, code quality, and style warnings
 
 ### Major Refactoring: Modular Architecture
+
 - **Complete restructuring** from 2 monolithic files (~1,162 lines) into 15+ focused modules
 - **New module organization:**
   - `core/`: Configuration classes, errors, and statistics
@@ -273,6 +284,7 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 - **Test expansion:** 39 tests now passing (up from 23)
 
 ### Added
+
 - Comprehensive documentation of Vexy Lines application in README.md, including detailed explanation of all 12 fill algorithms
 - Enhanced pyproject.toml with detailed classifiers, keywords, and inline documentation
 - DEPENDENCIES.md with thorough explanation of each package choice and usage
@@ -284,12 +296,13 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 - UI state diagnostics in WindowWatcher for better error debugging
 - Detailed error logging with current window state on timeouts
 - **PDF Validation:** `validate_pdf()` function with three-tier validation:
-  - Size validation (>1KB minimum, <500MB warning)
+  - Size validation (>1KB minimum, \<500MB warning)
   - PDF magic bytes verification (`%PDF-` header)
   - File accessibility and integrity checks
 - 8 new unit tests covering navigation strategies and PDF validation
 
 ### Changed
+
 - Expanded README.md from basic usage to comprehensive guide including:
   - Detailed Vexy Lines feature overview (12 fill types, layer system, mesh warping)
   - System requirements and installation instructions
@@ -302,26 +315,30 @@ Complete rewrite from GUI dialog automation to plist-driven export.
 - Removed unnecessary PDF deletion logic in `_process_file` method
 
 ### Fixed
+
 - **Critical:** Logging format strings now properly interpolate values (f-strings instead of % formatting)
 - Proper exception chaining with `from e` for better error tracebacks
 - Extracted magic numbers to named constants for code quality
 
 ### Improved
+
 - **Retry Logic Intelligence:** Save dialog navigation now tries three strategies sequentially:
   1. Command-Shift-G (Go to Folder) - primary method
-  2. Direct path input - alternative when navigation fails
-  3. Filename-only - fallback for recovery
+  1. Direct path input - alternative when navigation fails
+  1. Filename-only - fallback for recovery
 - Enhanced retry diagnostics with UI state logging before/after failures
 - Better error messages including current window titles for debugging
 - Improved code quality: eliminated all Ruff linting warnings
 
 ### Removed
-- Deleted old/ folder containing legacy scripts (vexy-lines2pdf.py, vlbatch.md, vlum-*.md)
+
+- Deleted old/ folder containing legacy scripts (vexy-lines2pdf.py, vlbatch.md, vlum-\*.md)
 - Removed backup files (pyproject.toml.bak, vexy_lines_utils.py.backup)
 - Cleaned up AI agent instruction files (AGENTS.md, GEMINI.md, LLXPRT.md, QWEN.md, AGENT.md)
 - Removed macOS .DS_Store files
 
 ### Technical
+
 - **All 23 unit tests passing successfully** (up from 15)
   - 3 new tests for UI state diagnostics and navigation strategies
   - 5 new tests for PDF validation (valid, missing, too small, invalid header, large file)

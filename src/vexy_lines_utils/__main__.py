@@ -665,10 +665,12 @@ class VexyLinesCLI:
 
 def main() -> None:
     import sys
+
     if len(sys.argv) <= 1:
         # No subcommand given — launch the GUI
         try:
             from vexy_lines_utils.gui import launch  # noqa: PLC0415
+
             launch()
         except ImportError:
             sys.exit(1)

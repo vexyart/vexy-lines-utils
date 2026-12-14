@@ -49,18 +49,18 @@ Running `vexy-lines-utils` without a subcommand launches the GUI if GUI dependen
 
 ## Module Map
 
-| Module | Role |
-|---|---|
-| `parser.py` | `.lines` XML parsing, source/preview extraction, image-filter chain parsing |
-| `style.py` | Style extraction, compatibility checks, interpolation, MCP application |
-| `mcp/` | MCP TCP client and typed response dataclasses |
-| `exporter.py` | PDF/SVG export loop |
-| `core/config.py` | Export format, timeout, and retry validation |
-| `core/plist.py` | Preference snapshot, injection, and restore |
-| `automation/` | AppleScript bridge and window title polling |
-| `gui/` | CustomTkinter desktop workflow |
-| `video.py` | Video probing, frame extraction/rasterization/assembly |
-| `__main__.py` | Fire CLI entry point |
+| Module           | Role                                                                        |
+| ---------------- | --------------------------------------------------------------------------- |
+| `parser.py`      | `.lines` XML parsing, source/preview extraction, image-filter chain parsing |
+| `style.py`       | Style extraction, compatibility checks, interpolation, MCP application      |
+| `mcp/`           | MCP TCP client and typed response dataclasses                               |
+| `exporter.py`    | PDF/SVG export loop                                                         |
+| `core/config.py` | Export format, timeout, and retry validation                                |
+| `core/plist.py`  | Preference snapshot, injection, and restore                                 |
+| `automation/`    | AppleScript bridge and window title polling                                 |
+| `gui/`           | CustomTkinter desktop workflow                                              |
+| `video.py`       | Video probing, frame extraction/rasterization/assembly                      |
+| `__main__.py`    | Fire CLI entry point                                                        |
 
 ## Conventions
 

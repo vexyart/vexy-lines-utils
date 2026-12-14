@@ -65,14 +65,29 @@ def process_export(
             _process_lines(input_paths, output_path, fmt, on_progress, on_complete, on_error)
         elif mode == "images":
             _process_images(
-                input_paths, style_path, end_style_path, output_path, fmt, size,
-                on_progress, on_complete, on_error,
+                input_paths,
+                style_path,
+                end_style_path,
+                output_path,
+                fmt,
+                size,
+                on_progress,
+                on_complete,
+                on_error,
             )
         elif mode == "video":
             _process_video(
-                input_paths[0], style_path, end_style_path, output_path, fmt, size,
-                audio=audio, frame_range=frame_range,
-                on_progress=on_progress, on_complete=on_complete, on_error=on_error,
+                input_paths[0],
+                style_path,
+                end_style_path,
+                output_path,
+                fmt,
+                size,
+                audio=audio,
+                frame_range=frame_range,
+                on_progress=on_progress,
+                on_complete=on_complete,
+                on_error=on_error,
             )
         else:
             _report_error(on_error, f"Unknown mode: {mode}")
@@ -119,8 +134,7 @@ def _process_lines(
         elif fmt == "SVG":
             _report_error(
                 on_error,
-                "SVG export from .lines files requires the Vexy Lines app (MCP). "
-                "Use Images mode with a style instead.",
+                "SVG export from .lines files requires the Vexy Lines app (MCP). Use Images mode with a style instead.",
             )
             return
 
@@ -253,15 +267,29 @@ def _process_video(
 
     if fmt == "MP4":
         _process_video_to_mp4(
-            video_path, start_style, end_style, output_path, size,
-            audio=audio, frame_range=frame_range,
-            on_progress=on_progress, on_complete=on_complete, on_error=on_error,
+            video_path,
+            start_style,
+            end_style,
+            output_path,
+            size,
+            audio=audio,
+            frame_range=frame_range,
+            on_progress=on_progress,
+            on_complete=on_complete,
+            on_error=on_error,
         )
     elif fmt in ("SVG", "PNG", "JPG"):
         _process_video_to_frames(
-            video_path, start_style, end_style, output_path, fmt, size,
+            video_path,
+            start_style,
+            end_style,
+            output_path,
+            fmt,
+            size,
             frame_range=frame_range,
-            on_progress=on_progress, on_complete=on_complete, on_error=on_error,
+            on_progress=on_progress,
+            on_complete=on_complete,
+            on_error=on_error,
         )
     else:
         _report_error(on_error, f"Unsupported format for Video mode: {fmt}")
@@ -293,8 +321,7 @@ def _process_video_to_mp4(
     except ImportError:
         _report_error(
             on_error,
-            "opencv-python-headless is required for MP4 export. "
-            "Install with: pip install opencv-python-headless",
+            "opencv-python-headless is required for MP4 export. Install with: pip install opencv-python-headless",
         )
         return
 
@@ -362,14 +389,26 @@ def _process_video_to_mp4(
             merged = tmp_dir / "merged.mp4"
             subprocess.run(  # noqa: S603
                 [  # noqa: S607
-                    "ffmpeg", "-y",
-                    "-i", str(video_only),
-                    "-i", str(video_path),
-                    "-c:v", "copy", "-c:a", "aac",
-                    "-map", "0:v:0", "-map", "1:a:0",
-                    "-shortest", str(merged),
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(video_only),
+                    "-i",
+                    str(video_path),
+                    "-c:v",
+                    "copy",
+                    "-c:a",
+                    "aac",
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "1:a:0",
+                    "-shortest",
+                    str(merged),
                 ],
-                capture_output=True, timeout=120, check=True,
+                capture_output=True,
+                timeout=120,
+                check=True,
             )
             shutil.move(str(merged), str(output))
         else:
@@ -469,8 +508,12 @@ def _process_video_to_frames(
                     dest.write_text(svg_string, encoding="utf-8")
                 elif fmt in ("PNG", "JPG"):
                     _save_svg_as_image(
-                        svg_string, out_dir / f"{name}.{fmt.lower()}",
-                        fmt, size, out_w, out_h,
+                        svg_string,
+                        out_dir / f"{name}.{fmt.lower()}",
+                        fmt,
+                        size,
+                        out_w,
+                        out_h,
                     )
 
                 tmp_png.unlink(missing_ok=True)

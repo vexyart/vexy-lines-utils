@@ -74,9 +74,10 @@ def _detect_audio(path: str) -> bool:
         return False
     try:
         result = subprocess.run(
-            [ffprobe, "-v", "quiet", "-select_streams", "a",
-             "-show_entries", "stream=index", "-of", "csv=p=0", path],
-            capture_output=True, text=True, timeout=10,
+            [ffprobe, "-v", "quiet", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", path],
+            capture_output=True,
+            text=True,
+            timeout=10,
         )
         return bool(result.stdout.strip())
     except Exception:
@@ -418,7 +419,7 @@ def process_video_with_style(
     tmp_dir = Path(tempfile.mkdtemp(prefix="vexy_video_style_"))
     video_only = tmp_dir / "video_only.mp4"
     frame_index = 0  # absolute frame counter (within the full video decode)
-    processed = 0   # frames actually encoded to output
+    processed = 0  # frames actually encoded to output
 
     cap = cv2.VideoCapture(str(input_path))
     if frame_start > 0:
